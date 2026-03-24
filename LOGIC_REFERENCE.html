@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logic Reference Guide - Interview Prep</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 15px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        
+        h2 {
+            color: #2980b9;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            padding-left: 10px;
+            border-left: 4px solid #3498db;
+            font-size: 1.8em;
+        }
+        
+        h3 {
+            color: #34495e;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            font-size: 1em;
+        }
+        
+        code {
+            background-color: #ecf0f1;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #c0392b;
+            font-size: 0.95em;
+        }
+        
+        pre {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            line-height: 1.5;
+            border-left: 4px solid #3498db;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        table th {
+            background-color: #3498db;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+        }
+        
+        table td {
+            padding: 12px;
+            border-bottom: 1px solid #bdc3c7;
+        }
+        
+        table tr:nth-child(even) {
+            background-color: #ecf0f1;
+        }
+        
+        table tr:hover {
+            background-color: #d5dbdb;
+        }
+        
+        .highlight {
+            background-color: #fff3cd;
+            padding: 15px;
+            border-left: 4px solid #ffc107;
+            margin: 15px 0;
+            border-radius: 3px;
+        }
+        
+        .concept-box {
+            background-color: #d4edda;
+            padding: 15px;
+            border-left: 4px solid #28a745;
+            margin: 15px 0;
+            border-radius: 3px;
+        }
+        
+        .warning-box {
+            background-color: #f8d7da;
+            padding: 15px;
+            border-left: 4px solid #dc3545;
+            margin: 15px 0;
+            border-radius: 3px;
+        }
+        
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 15px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+        
+        .page-break {
+            page-break-after: always;
+            margin: 40px 0;
+            border-bottom: 2px dashed #bdc3c7;
+            padding-bottom: 20px;
+        }
+        
+        .toc {
+            background-color: #ecf0f1;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 30px 0;
+        }
+        
+        .toc h3 {
+            color: #2c3e50;
+            margin-top: 0;
+        }
+        
+        .toc ul {
+            columns: 2;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .toc li {
+            margin: 8px 0;
+            padding-left: 20px;
+        }
+        
+        .toc li:before {
+            content: "→ ";
+            color: #3498db;
+            font-weight: bold;
+            position: absolute;
+            margin-left: -20px;
+        }
+        
+        strong {
+            color: #2c3e50;
+            font-weight: 600;
+        }
+        
+        .footer {
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 2px solid #bdc3c7;
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+        
+        @media print {
+            body {
+                background-color: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                padding: 0;
+            }
+            
+            .page-break {
+                page-break-after: always;
+            }
+            
+            h2 {
+                page-break-after: avoid;
+            }
+            
+            table {
+                page-break-inside: avoid;
+            }
+            
+            .highlight, .concept-box, .warning-box {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 Logic Reference Guide</h1>
+        <p class="subtitle">Complete Interview Prep - All 10 Problems, Loops, Arrays, Strings & More</p>
+        
+        <div class="toc">
+            <h3>📖 Quick Navigation</h3>
+            <ul>
+                <li>Problem 1-10 Logic</li>
+                <li>Hash Maps Explained</li>
+                <li>String Methods</li>
+                <li>Array Methods</li>
+                <li>Loops (for, while, nested)</li>
+                <li>Key Concepts</li>
+                <li>Reference Tables</li>
+            </ul>
+        </div>
+
+        <h2>🔄 LOOPS - WHAT ARE THEY?</h2>
+        
+        <div class="concept-box">
+            <strong>Definition:</strong> A loop repeats code multiple times. Instead of writing the same code over and over, you write it once and let the loop run it.
+        </div>
+
+        <h3>TYPE 1: FOR LOOP (Most Common)</h3>
+        
+        <p><strong>Syntax:</strong></p>
+        <pre>for (int i = 0; i &lt; 5; i++) {
+    System.out.println(i);
+}</pre>
+        
+        <p><strong>Parts:</strong></p>
+        <ul>
+            <li><code>int i = 0</code> → Start: i begins at 0</li>
+            <li><code>i &lt; 5</code> → Condition: Keep looping while i is less than 5</li>
+            <li><code>i++</code> → Update: After each loop, increase i by 1</li>
+        </ul>
+        
+        <p><strong>Output:</strong></p>
+        <pre>0
+1
+2
+3
+4</pre>
+
+        <h3>Real Example - Loop Through Array</h3>
+        
+        <pre>int[] arr = {10, 20, 30};
+
+for (int i = 0; i &lt; arr.length; i++) {
+    System.out.println(arr[i]);
+}
+
+Execution:
+i=0: arr[0]=10 → Print "10"
+i=1: arr[1]=20 → Print "20"
+i=2: arr[2]=30 → Print "30"
+i=3: 3 &lt; 3? NO → Stop</pre>
+
+        <h3>Common Patterns</h3>
+        
+        <pre>// Count up: 0, 1, 2, 3, 4, 5
+for (int i = 0; i &lt;= 5; i++) {
+    System.out.println(i);
+}
+
+// Count down: 5, 4, 3, 2, 1, 0
+for (int i = 5; i &gt;= 0; i--) {
+    System.out.println(i);
+}
+
+// Start from 1: 1, 2, 3, 4, 5
+for (int i = 1; i &lt;= 5; i++) {
+    System.out.println(i);
+}
+
+// Skip by 2: 0, 2, 4, 6, 8
+for (int i = 0; i &lt;= 10; i += 2) {
+    System.out.println(i);
+}</pre>
+
+        <div class="page-break"></div>
+
+        <h2>🔄 TYPE 2: WHILE LOOP (Until Condition False)</h2>
+        
+        <p><strong>Syntax:</strong></p>
+        <pre>int i = 0;
+while (i &lt; 5) {
+    System.out.println(i);
+    i++;
+}</pre>
+        
+        <p><strong>How It Works:</strong></p>
+        <ul>
+            <li>Check condition: Is <code>i &lt; 5</code>?</li>
+            <li>If YES: Run code block, then update i</li>
+            <li>If NO: Exit loop</li>
+        </ul>
+
+        <h3>When to Use:</h3>
+        <ul>
+            <li>You don't know how many times to loop</li>
+            <li>You loop until a condition becomes false</li>
+            <li>You need flexible loop control</li>
+        </ul>
+
+        <h3>Real Example - Find Number</h3>
+        
+        <pre>int[] arr = {3, 7, 5, 2, 9};
+int target = 5;
+int i = 0;
+
+while (i &lt; arr.length && arr[i] != target) {
+    i++;
+}
+
+if (i &lt; arr.length) {
+    System.out.println("Found " + target + " at position " + i);
+} else {
+    System.out.println("Not found");
+}</pre>
+
+        <h2>🔄 TYPE 3: DO-WHILE LOOP (Run First, Check Later)</h2>
+        
+        <p><strong>Syntax:</strong></p>
+        <pre>int i = 0;
+do {
+    System.out.println(i);
+    i++;
+} while (i &lt; 5);</pre>
+        
+        <div class="concept-box">
+            <strong>Key Difference:</strong> Runs at least <strong>once</strong>, even if condition is false from the start.
+        </div>
+
+        <h2>🔄 TYPE 4: FOR-EACH LOOP (Simplified)</h2>
+        
+        <p><strong>Syntax:</strong></p>
+        <pre>int[] arr = {10, 20, 30};
+
+for (int num : arr) {
+    System.out.println(num);
+}</pre>
+        
+        <p><strong>How It Works:</strong></p>
+        <ul>
+            <li>Takes each element from <code>arr</code></li>
+            <li>Assigns it to <code>num</code></li>
+            <li>Runs code block for each element</li>
+        </ul>
+
+        <h3>vs. Regular For Loop</h3>
+        
+        <pre>// Regular for loop (need index)
+for (int i = 0; i &lt; arr.length; i++) {
+    System.out.println(arr[i]);
+}
+
+// For-each loop (just need values)
+for (int num : arr) {
+    System.out.println(num);
+}
+
+// Both print same thing, but for-each is cleaner</pre>
+
+        <div class="warning-box">
+            <strong>Limitation:</strong> You can't access the index with for-each. Use regular for loop if you need the position.
+        </div>
+
+        <div class="page-break"></div>
+
+        <h2>🔀 NESTED LOOPS (Loop Inside Loop)</h2>
+        
+        <div class="concept-box">
+            <strong>Definition:</strong> A loop inside another loop. Creates all combinations of elements.
+        </div>
+
+        <h3>Example 1: Simple Nested Loop</h3>
+        
+        <pre>for (int i = 1; i &lt;= 3; i++) {
+    for (int j = 1; j &lt;= 2; j++) {
+        System.out.println("i=" + i + ", j=" + j);
+    }
+}
+
+Output:
+i=1, j=1
+i=1, j=2
+i=2, j=1
+i=2, j=2
+i=3, j=1
+i=3, j=2</pre>
+
+        <h3>Example 2: Nested Loop for Array Pairs</h3>
+        
+        <pre>int[] arr = {1, 2, 3};
+
+for (int i = 0; i &lt; arr.length; i++) {
+    for (int j = i + 1; j &lt; arr.length; j++) {
+        System.out.println(arr[i] + " + " + arr[j]);
+    }
+}
+
+Output:
+1 + 2
+1 + 3
+2 + 3</pre>
+
+        <h3>Example 3: Triple Nested Loop (Three Sum Problem)</h3>
+        
+        <pre>int[] arr = {1, 2, 3, 4};
+
+for (int i = 0; i &lt; arr.length; i++) {
+    for (int j = i + 1; j &lt; arr.length; j++) {
+        for (int k = j + 1; k &lt; arr.length; k++) {
+            System.out.println(arr[i] + ", " + arr[j] + ", " + arr[k]);
+        }
+    }
+}
+
+Output (all combinations of 3 numbers):
+1, 2, 3
+1, 2, 4
+1, 3, 4
+2, 3, 4</pre>
+
+        <div class="highlight">
+            <strong>Performance Note:</strong>
+            <ul>
+                <li>Single loop: O(n)</li>
+                <li>Double loop: O(n²) - slower</li>
+                <li>Triple loop: O(n³) - much slower</li>
+            </ul>
+        </div>
+
+        <h2>🛑 LOOP CONTROL STATEMENTS</h2>
+
+        <h3>break - Exit Loop</h3>
+        
+        <pre>for (int i = 0; i &lt; 10; i++) {
+    if (i == 5) {
+        break;  // Exit loop immediately
+    }
+    System.out.println(i);
+}
+
+Output: 0, 1, 2, 3, 4 (stops before 5)</pre>
+
+        <h3>continue - Skip This Round</h3>
+        
+        <pre>for (int i = 0; i &lt; 10; i++) {
+    if (i == 5) {
+        continue;  // Skip to next round
+    }
+    System.out.println(i);
+}
+
+Output: 0, 1, 2, 3, 4, 6, 7, 8, 9 (5 is skipped)</pre>
+
+        <h3>break vs continue Table</h3>
+        
+        <table>
+            <tr>
+                <th>Statement</th>
+                <th>Effect</th>
+                <th>Common Use</th>
+            </tr>
+            <tr>
+                <td><code>break</code></td>
+                <td>Exit loop completely</td>
+                <td>Found target, stop searching</td>
+            </tr>
+            <tr>
+                <td><code>continue</code></td>
+                <td>Skip current round, continue loop</td>
+                <td>Skip certain values</td>
+            </tr>
+            <tr>
+                <td><code>return</code></td>
+                <td>Exit entire method</td>
+                <td>Error found, exit function</td>
+            </tr>
+        </table>
+
+        <div class="page-break"></div>
+
+        <h2>📋 QUICK LOOP REFERENCE TABLE</h2>
+        
+        <table>
+            <tr>
+                <th>Loop Type</th>
+                <th>Syntax</th>
+                <th>When Use?</th>
+                <th>Speed</th>
+            </tr>
+            <tr>
+                <td><strong>for</strong></td>
+                <td><code>for(int i=0;i&lt;5;i++)</code></td>
+                <td>Know iteration count</td>
+                <td>Fast</td>
+            </tr>
+            <tr>
+                <td><strong>while</strong></td>
+                <td><code>while(condition)</code></td>
+                <td>Until condition false</td>
+                <td>Fast</td>
+            </tr>
+            <tr>
+                <td><strong>do-while</strong></td>
+                <td><code>do {...} while(cond)</code></td>
+                <td>Run at least once</td>
+                <td>Fast</td>
+            </tr>
+            <tr>
+                <td><strong>for-each</strong></td>
+                <td><code>for(int x : arr)</code></td>
+                <td>Loop through values</td>
+                <td>Fast</td>
+            </tr>
+            <tr>
+                <td><strong>Nested</strong></td>
+                <td>Loop inside loop</td>
+                <td>Compare pairs/triplets</td>
+                <td>Slow (O(n²) or O(n³))</td>
+            </tr>
+        </table>
+
+        <h2>🎯 LOOP PATTERNS IN OUR PROBLEMS</h2>
+
+        <h3>Pattern 1: Check Every Element (Single Loop)</h3>
+        <p><strong>Used in:</strong> Problem 4, 6, 7</p>
+        <pre>for (int i = 0; i &lt; arr.length; i++) {
+    if (arr[i] &gt; max) {
+        max = arr[i];
+    }
+}</pre>
+
+        <h3>Pattern 2: Compare Pairs (Double Loop, j = i+1)</h3>
+        <p><strong>Used in:</strong> Problem 1, 9, 10</p>
+        <pre>for (int i = 0; i &lt; arr.length; i++) {
+    for (int j = i + 1; j &lt; arr.length; j++) {
+        if (arr[i] + arr[j] == target) {
+            // Found pair
+        }
+    }
+}</pre>
+
+        <h3>Pattern 3: Check Already Seen (Double Loop, j = 0 to count)</h3>
+        <p><strong>Used in:</strong> Problem 9</p>
+        <pre>for (int i = 0; i &lt; arr.length; i++) {
+    boolean isDuplicate = false;
+    for (int j = 0; j &lt; count; j++) {
+        if (arr[i] == result[j]) {
+            isDuplicate = true;
+            break;
+        }
+    }
+    if (!isDuplicate) {
+        result[count] = arr[i];
+        count++;
+    }
+}</pre>
+
+        <h3>Pattern 4: Expand Until Condition (Double Loop with break)</h3>
+        <p><strong>Used in:</strong> Problem 10</p>
+        <pre>for (int i = 0; i &lt; str.length; i++) {
+    String current = "";
+    for (int j = i; j &lt; str.length; j++) {
+        char c = str.charAt(j);
+        if (current.indexOf(c) != -1) {
+            break;  // Stop expanding
+        }
+        current = current + c;
+    }
+}</pre>
+
+        <h3>Pattern 5: Try All Triplets (Triple Loop)</h3>
+        <p><strong>Used in:</strong> Problem 5</p>
+        <pre>for (int i = 0; i &lt; arr.length; i++) {
+    for (int j = i + 1; j &lt; arr.length; j++) {
+        for (int k = j + 1; k &lt; arr.length; k++) {
+            if (arr[i] + arr[j] + arr[k] == target) {
+                // Found triplet
+            }
+        }
+    }
+}</pre>
+
+        <div class="page-break"></div>
+
+        <div class="footer">
+            <p>✅ Complete Interview Prep Reference Guide</p>
+            <p>All 10 Problems | Loops | Arrays | Strings | Methods | Concepts</p>
+            <p>Perfect for printing and studying before interviews!</p>
+            <p>Generated: March 2026</p>
+        </div>
+    </div>
+
+    <script>
+        // Auto-hide the print button in printed version
+        window.addEventListener('beforeprint', function() {
+            document.body.style.background = 'white';
+        });
+    </script>
+</body>
+</html>
